@@ -57,7 +57,7 @@
           'aria-pressed': on ? 'true' : 'false',
           onclick: () => {
             A.play('tap');
-            if (single) { selected.clear(); selected.add(t); }
+            if (single || selected.size === 10) { selected.clear(); selected.add(t); }  // tapping one table while all are chosen means "just this one"
             else if (on) selected.delete(t); else selected.add(t);
             draw(); onChange && onChange();
           }
@@ -143,14 +143,23 @@
         sections.push(h('div', { class: 'setup-block' }, h('h3', { text: 'How many questions?' }),
           segmented([[5, '5'], [10, '10'], [15, '15'], [0, 'Endless ∞']], cfg.count, (v) => { cfg.count = v; })));
       } else {
-        picker = tablePicker(cfg.tables, false, refresh);
-        const quick = (set) => () => { A.play('tap'); cfg.tables.clear(); set.forEach((t) => cfg.tables.add(t)); picker.redraw(); refresh(); };
+        const chosen = h('p', { class: 'hint' });
+        const baseRefresh = refresh;
+        const refreshTest = () => {
+          baseRefresh();
+          const list = [...cfg.tables].sort((x, y) => x - y);
+          chosen.textContent = list.length === 10 ? 'Testing all tables, 1× to 10×. Tap one table to test just that one.'
+            : list.length ? 'Testing: ' + list.map((t) => t + '×').join(', ') : 'Pick at least one table.';
+        };
+        picker = tablePicker(cfg.tables, false, refreshTest);
+        const quick = (set) => () => { A.play('tap'); cfg.tables.clear(); set.forEach((t) => cfg.tables.add(t)); picker.redraw(); refreshTest(); };
         sections.push(h('div', { class: 'setup-block' }, h('h3', { text: 'Which tables?' }),
           h('div', { class: 'btn-row tight' },
             h('button', { class: 'btn small ghost', onclick: quick([1, 2, 3, 4, 5]) }, '1–5'),
             h('button', { class: 'btn small ghost', onclick: quick([6, 7, 8, 9, 10]) }, '6–10'),
             h('button', { class: 'btn small ghost', onclick: quick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) }, 'All 1–10')),
-          picker.el));
+          picker.el, chosen));
+        refreshTest();
         sections.push(h('div', { class: 'setup-block' }, h('h3', { text: 'Question type' }),
           segmented(TYPE_OPTIONS, cfg.type, (v) => { cfg.type = v; })));
         sections.push(h('div', { class: 'setup-block' }, h('h3', { text: 'How many questions?' }),
