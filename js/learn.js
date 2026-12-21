@@ -188,8 +188,7 @@
     });
 
     const secret = h('div', { class: 'secret', hidden: true },
-      h('p', { class: 'secret-en', text: tip.secret }),
-      Store.settings.showZh ? h('p', { class: 'secret-zh', lang: 'zh-CN', text: tip.zh }) : null);
+      h('p', { class: 'secret-en', text: tip.secret }));
 
     const revealBtn = h('button', { class: 'btn coral', onclick: () => {
       reveal(list, tip, t);

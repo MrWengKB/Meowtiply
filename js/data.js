@@ -88,25 +88,25 @@
   /* "Cat's Secret Tip!" pattern callouts */
   const TIPS = {
     1: { kind: 'self', ask: 'Look at each answer. What happens to a number when you times it by 1?',
-      secret: 'Any number times 1 stays itself!', zh: '任何数乘1都等于它自己！' },
+      secret: 'Any number times 1 stays itself!' },
     2: { kind: 'last', ask: 'Look at the last digit of every answer. Are they odd or even?',
-      secret: 'The 2× answers are always even numbers. Skip-count by 2s: 2, 4, 6, 8, 10…', zh: '2的乘法答案都是双数！' },
+      secret: 'The 2× answers are always even numbers. Skip-count by 2s: 2, 4, 6, 8, 10…' },
     3: { kind: 'sum', ask: 'Add the digits of each answer together (12 → 1 + 2). What do you get?',
-      secret: 'The digits always add up to 3, 6 or 9!', zh: '答案的数字加起来总是3、6或9！' },
+      secret: 'The digits always add up to 3, 6 or 9!' },
     4: { kind: 'double', ask: 'Compare each answer with the 2× answer for the same number.',
-      secret: 'Every 4× answer is double the 2× answer. Double, then double again!', zh: '4的答案是2的答案的两倍！' },
+      secret: 'Every 4× answer is double the 2× answer. Double, then double again!' },
     5: { kind: 'last', ask: 'Look at the last digit of every answer. What do you see?',
-      secret: 'The 5× answers always end in 5 or 0!', zh: '5的答案个位总是5或0！' },
+      secret: 'The 5× answers always end in 5 or 0!' },
     6: { kind: 'sameEnd', ask: 'Look at 6 times an even number: 6 × 2, 6 × 4, 6 × 6, 6 × 8. Check the last digit!',
-      secret: '6 times an even number ends with that same even number! 6 × 4 = 24.', zh: '6乘双数，个位就是那个双数！' },
+      secret: '6 times an even number ends with that same even number! 6 × 4 = 24.' },
     7: { kind: 'last', ask: 'Read the last digits from top to bottom: 7, 4, 1, 8…',
-      secret: 'The last digits use every number from 0 to 9 exactly once!', zh: '7的答案个位，0到9每个数字刚好出现一次！' },
+      secret: 'The last digits use every number from 0 to 9 exactly once!' },
     8: { kind: 'last', ask: 'Look at the last digits: 8, 6, 4, 2, 0… then what?',
-      secret: 'The last digits go 8, 6, 4, 2, 0 and then repeat!', zh: '8的答案个位是8、6、4、2、0，然后重复！' },
+      secret: 'The last digits go 8, 6, 4, 2, 0 and then repeat!' },
     9: { kind: 'nine', ask: 'Look at the tens digit and the ones digit of each answer. Try the checker below!',
-      secret: 'The tens digit is one less than the number you times by, and the two digits add up to 9!', zh: '十位比乘数少1，两个数字加起来等于9！' },
+      secret: 'The tens digit is one less than the number you times by, and the two digits add up to 9!' },
     10: { kind: 'last', ask: 'Look at the last digit of every answer. What is it?',
-      secret: 'The 10× answers always end in 0. Just add a zero!', zh: '乘10，后面添个0就行！' }
+      secret: 'The 10× answers always end in 0. Just add a zero!' }
   };
 
   const PRAISE = ['Purr-fect!', 'Meow-velous!', 'Paw-some!', 'Fur-tastic!', 'Clawsome!', 'Whisker-ific!', 'You\'re the cat\'s whiskers!'];
