@@ -127,6 +127,7 @@
     const countBtn = h('button', { class: 'btn sky', onclick: () => arr.countAlong() }, '🐾 Count together');
     const controls = h('div', { class: 'array-controls' }, countBtn);
 
+    const chantHolder = h('div', {}, renderChants(f));
     let flipNote = null;
     if (f.isCommutativeRepeat) {
       const flipBtn = h('button', { class: 'btn flip-btn' }, '🔄 Flip It!');
@@ -148,6 +149,7 @@
           stage.classList.remove('turning');
           setEq(r, c);
           setCaption(r, c);
+          chantHolder.replaceChildren(renderChants(FACTS[r][c - 1]));
           flipNote.replaceChildren(
             h('strong', {}, `${f.factorA} × ${f.factorB} = ${f.factorB} × ${f.factorA}`),
             ` · ${f.factorA} rows of ${f.factorB} is the same as ${f.factorB} rows of ${f.factorA}. Both make ${f.product}!`);
@@ -162,7 +164,7 @@
     return h('article', { class: 'card fact-card' + (f.isCommutativeRepeat ? ' has-flip' : '') },
       f.isCommutativeRepeat ? h('span', { class: 'badge flip-badge', text: 'Turn-around fact!' }) : null,
       eq,
-      renderChants(f),
+      chantHolder,
       stage,
       caption,
       controls,

@@ -48,3 +48,21 @@ One distinct item per multiplication table (`1×` to `10×`):
 | `8×` | `paw_print` | `item-8-paw-print.svg` | Paw print |
 | `9×` | `catnip_mouse` | `item-9-catnip-mouse.svg` | Catnip mouse |
 | `10×` | `milk_carton` | `item-10-milk-carton.svg` | Milk carton |
+
+## The App
+
+Live at **https://meowtiply.mrwengkb.com** — a vanilla HTML/CSS/JS single-page app (no build step).
+
+| File | Purpose |
+| :--- | :--- |
+| `index.html` | App shell: top bar, Learn / Practice / Test Myself views, settings drawer |
+| `style.css` | Pastel cat theme, responsive layout, flip & skip-count animations |
+| `js/data.js` | 1×–10× facts, English & Chinese chants, Pinyin, item sprites, pattern tips |
+| `js/audio.js` | Web Audio sound effects (chime, boing, meow…) and Web Speech voiceover |
+| `js/ui.js` | localStorage store, DOM helpers, cat-item array renderer, chant cards |
+| `js/learn.js` | Learn mode: lesson deck, Flip It!, Cat's Secret Tips, 9× digit checker |
+| `js/quiz.js` | Practice (forgiving, retry with arrays) and Test Myself (results & review) |
+| `js/app.js` | Routing, settings, keyboard, PWA install & service worker registration |
+| `sw.js` / `manifest.webmanifest` / `icons/` | Installable PWA that works offline |
+
+When you change any cached file, bump `VERSION` in `sw.js` so installed copies pick up the update.
