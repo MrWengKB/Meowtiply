@@ -132,8 +132,8 @@
   function speakFact(fact, lang) {
     if (!synth) return false;
     synth.cancel();
-    if (lang === 'en' || lang === 'both') synth.speak(utter(fact.enChant, 'en'));
-    if (lang === 'zh' || lang === 'both') synth.speak(utter(fact.zhChant, 'zh'));
+    if (lang === 'en' || lang === 'both' || !fact.zhChant) synth.speak(utter(fact.enChant, 'en'));
+    if ((lang === 'zh' || lang === 'both') && fact.zhChant) synth.speak(utter(fact.zhChant, 'zh'));
     return true;
   }
 

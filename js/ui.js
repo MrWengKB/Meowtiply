@@ -122,11 +122,9 @@
     const s = Store.settings;
     const box = h('div', { class: 'chants' + (o.compact ? ' compact' : '') });
     box.append(h('p', { class: 'chant-en', text: `“${fact.enChant}”` }));
-    if (s.showZh) {
-      const zh = h('p', { class: 'chant-zh', lang: 'zh-CN' }, fact.zhChant);
-      box.append(zh);
+    if (s.showZh && fact.zhChant) {
+      box.append(h('p', { class: 'chant-zh', lang: 'zh-CN' }, fact.zhChant));
       if (s.showPinyin) box.append(h('p', { class: 'chant-py', text: fact.zhPinyin }));
-      if (!fact.isTraditionalNineByNine && fact.zhNote && !o.compact) box.append(h('p', { class: 'chant-note', text: fact.zhNote }));
     }
     if (window.MAudio.hasSpeech) {
       box.append(h('button', { class: 'speak-btn', 'aria-label': 'Read the chant aloud', title: 'Read aloud',

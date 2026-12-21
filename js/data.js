@@ -35,11 +35,6 @@
     const t = Math.floor(n / 10), o = n % 10;
     return (t === 1 ? '十' : ZH_DIGITS[t] + '十') + (o ? ZH_DIGITS[o] : '');
   }
-  function zhPlainNumber(n) {
-    if (n === 100) return '一百';
-    if (n <= 10) return ZH_DIGITS[n];
-    return zhChantNumber(n);
-  }
 
   function pinyin(zh) {
     return Array.from(zh).map((ch) => PINYIN[ch] || ch).join(' ');
@@ -64,14 +59,11 @@
   function makeFact(a, b) {
     const p = a * b;
     const traditional = a <= 9 && b <= 9;
-    let zhChant, zhNote = '';
+    /* The classic 九九乘法表 stops at 9 × 9, so ×10 facts have no Chinese chant */
+    let zhChant = '';
     if (traditional) {
       const lo = Math.min(a, b), hi = Math.max(a, b);
       zhChant = ZH_DIGITS[lo] + ZH_DIGITS[hi] + (p < 10 ? '得' + ZH_DIGITS[p] : zhChantNumber(p));
-    } else {
-      zhChant = zhPlainNumber(a) + '乘' + zhPlainNumber(b) + '得' + zhPlainNumber(p);
-      const other = a === 10 ? b : a;
-      zhNote = `Not in the classic 九九乘法表 — just add a zero! ${other} → ${p} · 后面添个0`;
     }
     return {
       factorA: a,
@@ -79,9 +71,8 @@
       product: p,
       enChant: enChant(a, b),
       zhChant: zhChant,
-      zhPinyin: pinyin(zhChant),
+      zhPinyin: zhChant ? pinyin(zhChant) : '',
       isTraditionalNineByNine: traditional,
-      zhNote: zhNote,
       itemType: ITEMS[a].type,
       isCommutativeRepeat: b < a,
       pairReference: `${b}x${a}`
