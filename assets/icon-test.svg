@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Test Myself mode icon">
+  <!-- Trophy handles -->
+  <path d="M13 13 C7 13, 7 23, 14 24" fill="none" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M35 13 C41 13, 41 23, 34 24" fill="none" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <!-- Trophy cup -->
+  <path d="M13 10 H35 V20 C35 27, 30 31, 24 31 C18 31, 13 27, 13 20 Z"
+        fill="#FFE07D" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Stem & base -->
+  <rect x="21" y="31" width="6" height="6" fill="#FFB997" stroke="#4A342E" stroke-width="2.8"/>
+  <rect x="14" y="37" width="20" height="5" rx="2.5" fill="#FFB997" stroke="#4A342E" stroke-width="2.8"/>
+  <!-- Tiny star on cup -->
+  <polygon points="24,14 25.8,17.8 30,18.3 26.9,21.1 27.7,25.2 24,23.2 20.3,25.2 21.1,21.1 18,18.3 22.2,17.8"
+           fill="#FFF7EB" stroke="#4A342E" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

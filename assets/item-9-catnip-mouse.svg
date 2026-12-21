@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Catnip mouse toy">
+  <!-- Curly tail -->
+  <path d="M48 38 C56 38, 59 30, 54 27 C50 25, 49 30, 53 31" fill="none" stroke="#FF9E96" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Mouse body -->
+  <path d="M12 40 C12 26, 26 20, 42 25 C49 27, 51 35, 48 41 C44 45, 16 46, 12 40 Z"
+        fill="#D6CDEA" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Round ear -->
+  <circle cx="24" cy="22" r="7.5" fill="#D6CDEA" stroke="#4A342E" stroke-width="3"/>
+  <circle cx="24" cy="22" r="3.8" fill="#FFB5B0"/>
+  <!-- Eye & pink nose -->
+  <circle cx="19" cy="34" r="2.3" fill="#4A342E"/>
+  <circle cx="11" cy="38" r="3" fill="#FF847C" stroke="#4A342E" stroke-width="2"/>
+  <!-- Stitch mark -->
+  <line x1="36" y1="30" x2="39" y2="35" stroke="#4A342E" stroke-width="2" stroke-linecap="round"/>
+</svg>

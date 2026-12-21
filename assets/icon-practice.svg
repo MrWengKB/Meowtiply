@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Practice mode icon">
+  <!-- Rounded pastel pencil -->
+  <g transform="rotate(-38 24 24)">
+    <rect x="19" y="8" width="10" height="25" rx="2" fill="#FFE07D" stroke="#4A342E" stroke-width="2.8"/>
+    <rect x="19" y="6" width="10" height="6" rx="2" fill="#FF9E96" stroke="#4A342E" stroke-width="2.8"/>
+    <polygon points="19,33 29,33 24,42" fill="#FFF7EB" stroke="#4A342E" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="22.3,38.8 25.7,38.8 24,42" fill="#4A342E"/>
+  </g>
+  <!-- Cute sparkle -->
+  <path d="M36 10 L37.5 6 L39 10 L43 11.5 L39 13 L37.5 17 L36 13 L32 11.5 Z" fill="#8EE0BE" stroke="#4A342E" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Meowtiply — Playful Cat Multiplication App">
+  <!-- Warm cream pastel background -->
+  <rect width="1200" height="630" fill="#FFF8EE"/>
+  <!-- Decorative soft pastel blobs -->
+  <circle cx="130" cy="110" r="140" fill="#FFE6D4" opacity="0.7"/>
+  <circle cx="1090" cy="540" r="170" fill="#DDF5EA" opacity="0.8"/>
+  <circle cx="1060" cy="110" r="95" fill="#D9F0FC" opacity="0.8"/>
+  <circle cx="170" cy="560" r="100" fill="#FFF0BE" opacity="0.85"/>
+
+  <!-- Main rounded card frame -->
+  <rect x="64" y="54" width="1072" height="522" rx="44" fill="#FFFFFF" stroke="#4A342E" stroke-width="6"/>
+
+  <!-- Left column: Cute waving kitten mascot -->
+  <g transform="translate(115, 115) scale(1.95)">
+    <ellipse cx="100" cy="178" rx="48" ry="10" fill="#F2E2D2"/>
+    <path d="M138 152 C164 150, 174 126, 162 110 C154 100, 142 106, 146 116 C150 126, 146 138, 134 140"
+          fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="98" cy="142" rx="44" ry="36" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+    <ellipse cx="98" cy="148" rx="26" ry="22" fill="#FFEBD6"/>
+    <ellipse cx="74" cy="172" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+    <ellipse cx="122" cy="172" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+    <path d="M68 136 C60 144, 62 158, 72 160 C80 162, 84 152, 80 140"
+          fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M132 126 C150 118, 164 102, 158 88 C154 78, 140 82, 136 92 C133 99, 128 108, 122 114"
+          fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="149" cy="92" rx="5.5" ry="4.5" transform="rotate(-25 149 92)" fill="#FF9E96"/>
+    <path d="M68 116 Q98 128 128 116" fill="none" stroke="#8EE0BE" stroke-width="10" stroke-linecap="round"/>
+    <path d="M68 116 Q98 128 128 116" fill="none" stroke="#4A342E" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="98" cy="126" r="8.5" fill="#FFE07D" stroke="#4A342E" stroke-width="3.5"/>
+    <path d="M56 68 L48 30 C47 24, 54 20, 60 24 L86 44 Z" fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M59 58 L54 35 L74 47 Z" fill="#FFD1C7"/>
+    <path d="M140 68 L148 30 C149 24, 142 20, 136 24 L110 44 Z" fill="#FFF7EB" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M137 58 L142 35 L122 47 Z" fill="#FFD1C7"/>
+    <ellipse cx="98" cy="78" rx="48" ry="40" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+    <path d="M54 64 C58 46, 76 38, 92 39 C84 52, 74 62, 54 64 Z" fill="#FFB997"/>
+    <line x1="98" y1="40" x2="98" y2="51" stroke="#F29B74" stroke-width="4" stroke-linecap="round"/>
+    <line x1="88" y1="42" x2="90" y2="51" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="108" y1="42" x2="106" y2="51" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="79" cy="78" r="7.5" fill="#4A342E"/>
+    <circle cx="76.5" cy="75.5" r="2.6" fill="#FFFFFF"/>
+    <circle cx="117" cy="78" r="7.5" fill="#4A342E"/>
+    <circle cx="114.5" cy="75.5" r="2.6" fill="#FFFFFF"/>
+    <ellipse cx="66" cy="88" rx="8" ry="5" fill="#FFB5B0" opacity="0.8"/>
+    <ellipse cx="130" cy="88" rx="8" ry="5" fill="#FFB5B0" opacity="0.8"/>
+    <polygon points="94,84 102,84 98,89" fill="#FF847C"/>
+    <path d="M90 92 Q94 97 98 92 Q102 97 106 92" fill="none" stroke="#4A342E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="42" y1="78" x2="57" y2="81" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+    <line x1="41" y1="88" x2="57" y2="88" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+    <line x1="139" y1="81" x2="154" y2="78" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+    <line x1="139" y1="88" x2="155" y2="88" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right column: Brand title & bilingual preview pills -->
+  <text x="530" y="235" font-family="Nunito, Fredoka, -apple-system, BlinkMacSystemFont, sans-serif" font-size="94" font-weight="800" fill="#4A342E">Meowtiply</text>
+  <text x="534" y="295" font-family="Nunito, -apple-system, BlinkMacSystemFont, sans-serif" font-size="32" font-weight="700" fill="#8C6B5E">Purr-fect 1× to 10× Multiplication</text>
+
+  <!-- Sample equation card -->
+  <rect x="530" y="335" width="540" height="122" rx="28" fill="#FFF7EB" stroke="#4A342E" stroke-width="4"/>
+  <text x="556" y="410" font-family="Nunito, -apple-system, sans-serif" font-size="46" font-weight="800" fill="#FF847C">3 × 4 = 12</text>
+  <text x="802" y="388" font-family="Nunito, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#4A342E">Three fours are twelve</text>
+  <text x="802" y="428" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#3B9A77">三四十二</text>
+
+  <!-- Mode pills -->
+  <rect x="530" y="484" width="150" height="48" rx="24" fill="#FFD5B8" stroke="#4A342E" stroke-width="3"/>
+  <text x="605" y="516" text-anchor="middle" font-family="Nunito, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#4A342E">Learn</text>
+
+  <rect x="700" y="484" width="165" height="48" rx="24" fill="#8EE0BE" stroke="#4A342E" stroke-width="3"/>
+  <text x="782" y="516" text-anchor="middle" font-family="Nunito, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#4A342E">Practice</text>
+
+  <rect x="885" y="484" width="185" height="48" rx="24" fill="#FFE07D" stroke="#4A342E" stroke-width="3"/>
+  <text x="977" y="516" text-anchor="middle" font-family="Nunito, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#4A342E">Test Myself</text>
+</svg>

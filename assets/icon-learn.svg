@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Learn mode icon">
+  <!-- Open pastel book -->
+  <path d="M6 12 C12 10, 19 11, 24 15 L24 38 C19 34, 12 33, 6 35 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 12 C36 10, 29 11, 24 15 L24 38 C29 34, 36 33, 42 35 Z"
+        fill="#FFEBD6" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cute paw print badge on right page -->
+  <circle cx="33" cy="26" r="3.4" fill="#FFB997"/>
+  <circle cx="29.5" cy="21.5" r="1.4" fill="#FFB997"/>
+  <circle cx="33" cy="20" r="1.4" fill="#FFB997"/>
+  <circle cx="36.5" cy="21.5" r="1.4" fill="#FFB997"/>
+  <!-- Book lines on left page -->
+  <line x1="11" y1="19" x2="19" y2="20.5" stroke="#8EE0BE" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="11" y1="25" x2="19" y2="26.5" stroke="#8FD3F4" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

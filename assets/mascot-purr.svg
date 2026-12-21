@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Meowtiply cat mascot purring happily">
+  <!-- Soft pastel shadow -->
+  <ellipse cx="100" cy="176" rx="58" ry="11" fill="#F2E2D2"/>
+
+  <!-- Purr motion squiggles & tiny hearts -->
+  <path d="M36 92 Q42 84 48 92 Q54 100 60 92" fill="none" stroke="#8FD3F4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M144 64 C144 58, 153 58, 153 64 C153 70, 144 75, 144 75 C144 75, 135 70, 135 64 C135 58, 144 58, 144 64 Z"
+        fill="#FF9E96" stroke="#4A342E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M164 84 C164 80, 170 80, 170 84 C170 88, 164 92, 164 92 C164 92, 158 88, 158 84 C158 80, 164 80, 164 84 Z"
+        fill="#FFE07D" stroke="#4A342E" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Cozy loaf body -->
+  <ellipse cx="100" cy="144" rx="54" ry="34" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+  <!-- Soft peach back patch -->
+  <path d="M118 114 C138 118, 150 132, 148 150 C134 148, 122 134, 118 114 Z" fill="#FFB997"/>
+  <!-- Belly cream highlight -->
+  <ellipse cx="96" cy="150" rx="28" ry="18" fill="#FFEBD6"/>
+
+  <!-- Tail curled snugly around front -->
+  <path d="M148 152 C162 158, 154 176, 128 174 C112 173, 106 164, 114 159 C122 154, 132 162, 142 158"
+        fill="#FFB997" stroke="#4A342E" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Tucked front paws -->
+  <ellipse cx="78" cy="166" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+  <ellipse cx="106" cy="167" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+
+  <!-- Mint collar & bell -->
+  <path d="M68 122 Q96 133 124 122" fill="none" stroke="#8EE0BE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M68 122 Q96 133 124 122" fill="none" stroke="#4A342E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="132" r="8" fill="#FFE07D" stroke="#4A342E" stroke-width="3.5"/>
+  <circle cx="96" cy="134" r="1.8" fill="#4A342E"/>
+
+  <!-- Ears (relaxed) -->
+  <path d="M54 78 L46 42 C45 36, 52 32, 58 36 L84 54 Z"
+        fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M57 68 L52 46 L72 58 Z" fill="#FFD1C7"/>
+
+  <path d="M138 78 L146 42 C147 36, 140 32, 134 36 L108 54 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M135 68 L140 46 L120 58 Z" fill="#FFD1C7"/>
+
+  <!-- Head -->
+  <ellipse cx="96" cy="88" rx="46" ry="38" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+
+  <!-- Peach tabby patch & stripes -->
+  <path d="M53 74 C58 57, 75 50, 90 51 C82 63, 72 72, 53 74 Z" fill="#FFB997"/>
+  <line x1="96" y1="52" x2="96" y2="62" stroke="#F29B74" stroke-width="4" stroke-linecap="round"/>
+  <line x1="86" y1="54" x2="88" y2="62" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="106" y1="54" x2="104" y2="62" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Peaceful purring closed eyes (downward cozy smile arcs) -->
+  <path d="M70 86 Q78 93 86 86" fill="none" stroke="#4A342E" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M106 86 Q114 93 122 86" fill="none" stroke="#4A342E" stroke-width="4.2" stroke-linecap="round"/>
+
+  <!-- Warm rosy cheeks -->
+  <ellipse cx="64" cy="96" rx="9" ry="5.5" fill="#FF9E96" opacity="0.85"/>
+  <ellipse cx="128" cy="96" rx="9" ry="5.5" fill="#FF9E96" opacity="0.85"/>
+
+  <!-- Nose & content cat smile -->
+  <polygon points="92,93 100,93 96,98" fill="#FF847C"/>
+  <path d="M88 101 Q92 106 96 101 Q100 106 104 101" fill="none" stroke="#4A342E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Whiskers -->
+  <line x1="40" y1="88" x2="55" y2="90" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="39" y1="97" x2="55" y2="97" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="137" y1="90" x2="152" y2="88" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="137" y1="97" x2="153" y2="97" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+</svg>

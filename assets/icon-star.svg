@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Reward star badge">
+  <path d="M24 6 L29.2 16.6 L41 18.3 L32.5 26.6 L34.5 38.3 L24 32.8 L13.5 38.3 L15.5 26.6 L7 18.3 L18.8 16.6 Z"
+        fill="#FFE07D" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cute smiling face inside star -->
+  <circle cx="20.5" cy="22.5" r="1.7" fill="#4A342E"/>
+  <circle cx="27.5" cy="22.5" r="1.7" fill="#4A342E"/>
+  <path d="M21.5 26.5 Q24 29 26.5 26.5" fill="none" stroke="#4A342E" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

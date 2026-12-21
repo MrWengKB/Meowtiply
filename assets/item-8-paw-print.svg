@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cat paw print">
+  <!-- Main pad -->
+  <path d="M18 44 C18 34, 25 29, 32 29 C39 29, 46 34, 46 44 C46 50, 40 53, 35 51 C33 50, 31 50, 29 51 C24 53, 18 50, 18 44 Z"
+        fill="#FFB997" stroke="#4A342E" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Four toe beans -->
+  <ellipse cx="14" cy="29" rx="5.5" ry="7" transform="rotate(-22 14 29)" fill="#FFB997" stroke="#4A342E" stroke-width="3"/>
+  <ellipse cx="26" cy="19" rx="5.5" ry="7.2" transform="rotate(-8 26 19)" fill="#FFB997" stroke="#4A342E" stroke-width="3"/>
+  <ellipse cx="38" cy="19" rx="5.5" ry="7.2" transform="rotate(8 38 19)" fill="#FFB997" stroke="#4A342E" stroke-width="3"/>
+  <ellipse cx="50" cy="29" rx="5.5" ry="7" transform="rotate(22 50 29)" fill="#FFB997" stroke="#4A342E" stroke-width="3"/>
+</svg>

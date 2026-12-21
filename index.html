@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meowtiply — Cat-tastic Times Tables</title>
+  <meta name="description" content="Meowtiply is a playful cat-themed app that helps P2–P3 kids learn the 1× to 10× times tables with bilingual English and Chinese chants.">
+  <meta name="theme-color" content="#FFB997">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Meowtiply — Cat-tastic Times Tables">
+  <meta property="og:description" content="Learn, practise and test the 1× to 10× times tables with cute cats and bilingual chants.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Meowtiply">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVJJ4GY9FC');
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#learn" aria-label="Meowtiply home">
+      <img src="favicon.svg" alt="" width="40" height="40">
+      <span>Meowtiply</span>
+    </a>
+    <div class="topbar-right">
+      <div class="star-count" title="Stars earned">
+        <img src="assets/icon-star.svg" alt="" width="28" height="28">
+        <span id="starTotal">0</span>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false" aria-controls="settings">
+        <img src="assets/icon-settings.svg" alt="" width="32" height="32">
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view" id="view-learn" data-view="learn" aria-label="Learn"></section>
+    <section class="view" id="view-practice" data-view="practice" aria-label="Practice" hidden></section>
+    <section class="view" id="view-test" data-view="test" aria-label="Test Myself" hidden></section>
+  </main>
+
+  <nav class="bottomnav" aria-label="Modes">
+    <a href="#learn" class="nav-item" data-nav="learn">
+      <img src="assets/icon-learn.svg" alt="" width="36" height="36"><span>Learn</span>
+    </a>
+    <a href="#practice" class="nav-item" data-nav="practice">
+      <img src="assets/icon-practice.svg" alt="" width="36" height="36"><span>Practice</span>
+    </a>
+    <a href="#test" class="nav-item" data-nav="test">
+      <img src="assets/icon-test.svg" alt="" width="36" height="36"><span>Test Myself</span>
+    </a>
+  </nav>
+
+  <!-- Settings drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="settings" aria-label="Settings" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button class="icon-btn close" id="settingsClose" aria-label="Close settings">✕</button>
+    </div>
+    <div class="setting">
+      <span>Sound effects</span>
+      <div class="seg" data-setting="sfx">
+        <button data-value="true">On</button><button data-value="false">Off</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Chinese chant <span class="zh">中文口诀</span></span>
+      <div class="seg" data-setting="showZh">
+        <button data-value="true">On</button><button data-value="false">Off</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Pinyin <span class="zh">拼音</span></span>
+      <div class="seg" data-setting="showPinyin">
+        <button data-value="true">On</button><button data-value="false">Off</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Read chants aloud automatically</span>
+      <div class="seg" data-setting="voiceover">
+        <button data-value="true">On</button><button data-value="false">Off</button>
+      </div>
+    </div>
+    <div class="setting">
+      <span>Voice language</span>
+      <div class="seg" data-setting="voiceLang">
+        <button data-value="en">English</button><button data-value="zh">中文</button><button data-value="both">Both</button>
+      </div>
+    </div>
+    <div class="setting install-row" id="installRow" hidden>
+      <span>Use Meowtiply like an app, even offline</span>
+      <button class="btn small" id="installBtn">Install app</button>
+    </div>
+    <div class="setting">
+      <span>Start over</span>
+      <button class="btn small ghost" id="resetBtn">Reset progress</button>
+    </div>
+    <img class="drawer-cat" src="assets/mascot-purr.svg" alt="" width="140" height="140">
+  </aside>
+
+  <!-- Modal for array previews -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="burst-layer" id="burst" aria-hidden="true"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/learn.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

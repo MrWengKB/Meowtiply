@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Meowtiply cat mascot waving hello">
+  <!-- Soft pastel shadow -->
+  <ellipse cx="100" cy="178" rx="48" ry="10" fill="#F2E2D2"/>
+
+  <!-- Tail (curved up on right) -->
+  <path d="M138 152 C164 150, 174 126, 162 110 C154 100, 142 106, 146 116 C150 126, 146 138, 134 140"
+        fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Chubby sitting body -->
+  <ellipse cx="98" cy="142" rx="44" ry="36" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+  <!-- Belly patch -->
+  <ellipse cx="98" cy="148" rx="26" ry="22" fill="#FFEBD6"/>
+
+  <!-- Back paws -->
+  <ellipse cx="74" cy="172" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+  <ellipse cx="122" cy="172" rx="14" ry="9" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+  <!-- Paw pads -->
+  <circle cx="70" cy="173" r="2.2" fill="#FF9E96"/>
+  <circle cx="76" cy="173" r="2.2" fill="#FF9E96"/>
+  <circle cx="118" cy="173" r="2.2" fill="#FF9E96"/>
+  <circle cx="124" cy="173" r="2.2" fill="#FF9E96"/>
+
+  <!-- Resting left paw -->
+  <path d="M68 136 C60 144, 62 158, 72 160 C80 162, 84 152, 80 140"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Waving right paw (raised) -->
+  <path d="M132 126 C150 118, 164 102, 158 88 C154 78, 140 82, 136 92 C133 99, 128 108, 122 114"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pink paw pad on waving hand -->
+  <ellipse cx="149" cy="92" rx="5.5" ry="4.5" transform="rotate(-25 149 92)" fill="#FF9E96"/>
+  <circle cx="144" cy="85" r="2.2" fill="#FF9E96"/>
+  <circle cx="150" cy="83" r="2.2" fill="#FF9E96"/>
+  <circle cx="155" cy="86" r="2.2" fill="#FF9E96"/>
+
+  <!-- Motion lines for wave -->
+  <path d="M167 78 Q174 84 171 94" fill="none" stroke="#8FD3F4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M174 72 Q183 80 180 92" fill="none" stroke="#FFE07D" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Mint collar -->
+  <path d="M68 116 Q98 128 128 116" fill="none" stroke="#8EE0BE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M68 116 Q98 128 128 116" fill="none" stroke="#4A342E" stroke-width="4" stroke-linecap="round"/>
+  <!-- Gold bell -->
+  <circle cx="98" cy="126" r="8.5" fill="#FFE07D" stroke="#4A342E" stroke-width="3.5"/>
+  <circle cx="98" cy="128" r="2" fill="#4A342E"/>
+  <line x1="94" y1="128" x2="102" y2="128" stroke="#4A342E" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <path d="M56 68 L48 30 C47 24, 54 20, 60 24 L86 44 Z"
+        fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M59 58 L54 35 L74 47 Z" fill="#FFD1C7"/>
+
+  <path d="M140 68 L148 30 C149 24, 142 20, 136 24 L110 44 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M137 58 L142 35 L122 47 Z" fill="#FFD1C7"/>
+
+  <!-- Head -->
+  <ellipse cx="98" cy="78" rx="48" ry="40" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+
+  <!-- Peach tabby forehead patch & stripes -->
+  <path d="M54 64 C58 46, 76 38, 92 39 C84 52, 74 62, 54 64 Z" fill="#FFB997"/>
+  <line x1="98" y1="40" x2="98" y2="51" stroke="#F29B74" stroke-width="4" stroke-linecap="round"/>
+  <line x1="88" y1="42" x2="90" y2="51" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="108" y1="42" x2="106" y2="51" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="79" cy="78" r="7.5" fill="#4A342E"/>
+  <circle cx="76.5" cy="75.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="81.5" cy="80.5" r="1.2" fill="#FFFFFF"/>
+
+  <circle cx="117" cy="78" r="7.5" fill="#4A342E"/>
+  <circle cx="114.5" cy="75.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="119.5" cy="80.5" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="66" cy="88" rx="8" ry="5" fill="#FFB5B0" opacity="0.8"/>
+  <ellipse cx="130" cy="88" rx="8" ry="5" fill="#FFB5B0" opacity="0.8"/>
+
+  <!-- Nose & cute cat mouth -->
+  <polygon points="94,84 102,84 98,89" fill="#FF847C"/>
+  <path d="M90 92 Q94 97 98 92 Q102 97 106 92" fill="none" stroke="#4A342E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Whiskers -->
+  <line x1="42" y1="78" x2="57" y2="81" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="41" y1="88" x2="57" y2="88" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="139" y1="81" x2="154" y2="78" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="139" y1="88" x2="155" y2="88" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+</svg>

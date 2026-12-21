@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Meowtiply app icon">
+  <!-- Rounded pastel peach badge -->
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="#FFD5B8" stroke="#4A342E" stroke-width="5"/>
+
+  <!-- Subtle mint multiplication sparkle in top-right -->
+  <g stroke="#4A342E" stroke-width="4" stroke-linecap="round">
+    <line x1="94" y1="22" x2="106" y2="34"/>
+    <line x1="106" y1="22" x2="94" y2="34"/>
+  </g>
+  <g stroke="#8EE0BE" stroke-width="2.2" stroke-linecap="round">
+    <line x1="94" y1="22" x2="106" y2="34"/>
+    <line x1="106" y1="22" x2="94" y2="34"/>
+  </g>
+
+  <!-- Ears -->
+  <path d="M29 60 L24 30 C23 25, 29 22, 34 25 L54 41 Z"
+        fill="#FFB997" stroke="#4A342E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M32 52 L29 34 L45 44 Z" fill="#FFD1C7"/>
+
+  <path d="M99 60 L104 30 C105 25, 99 22, 94 25 L74 41 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M96 52 L99 34 L83 44 Z" fill="#FFD1C7"/>
+
+  <!-- Cat face -->
+  <ellipse cx="64" cy="72" rx="40" ry="34" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+
+  <!-- Forehead stripes -->
+  <line x1="64" y1="40" x2="64" y2="49" stroke="#F29B74" stroke-width="4" stroke-linecap="round"/>
+  <line x1="55" y1="42" x2="57" y2="49" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="73" y1="42" x2="71" y2="49" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <circle cx="48" cy="70" r="6.5" fill="#4A342E"/>
+  <circle cx="46" cy="67.8" r="2.2" fill="#FFFFFF"/>
+
+  <circle cx="80" cy="70" r="6.5" fill="#4A342E"/>
+  <circle cx="78" cy="67.8" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="37" cy="80" rx="7" ry="4.5" fill="#FF9E96" opacity="0.8"/>
+  <ellipse cx="91" cy="80" rx="7" ry="4.5" fill="#FF9E96" opacity="0.8"/>
+
+  <!-- Nose & smile -->
+  <polygon points="60,76 68,76 64,81" fill="#FF847C"/>
+  <path d="M56 84 Q60 89 64 84 Q68 89 72 84" fill="none" stroke="#4A342E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

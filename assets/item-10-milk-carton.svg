@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Milk carton">
+  <!-- Carton body -->
+  <rect x="17" y="23" width="30" height="31" rx="4" fill="#FFF7EB" stroke="#4A342E" stroke-width="3"/>
+  <!-- Blue milk band -->
+  <rect x="18.5" y="33" width="27" height="14" fill="#8FD3F4"/>
+  <!-- Milk drop icon -->
+  <path d="M32 35 C32 35, 36.5 40, 36.5 42.5 C36.5 45, 34.5 46.5, 32 46.5 C29.5 46.5, 27.5 45, 27.5 42.5 C27.5 40, 32 35, 32 35 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Gable roof -->
+  <path d="M17 23 L24 14 L40 14 L47 23 Z" fill="#BCE6FB" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Top crimp -->
+  <rect x="24" y="9" width="16" height="5" rx="2" fill="#8FD3F4" stroke="#4A342E" stroke-width="2.8"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cat food can">
+  <!-- Can body -->
+  <rect x="13" y="20" width="38" height="30" rx="5" fill="#FF9E96" stroke="#4A342E" stroke-width="3"/>
+  <!-- Label band -->
+  <rect x="14.5" y="27" width="35" height="17" fill="#FFF7EB"/>
+  <!-- Tiny fish emblem on label -->
+  <path d="M24 35.5 C27 31, 34 31, 38 35.5 C34 40, 27 40, 24 35.5 Z" fill="#8FD3F4" stroke="#4A342E" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="38,35.5 43,32 43,39" fill="#8FD3F4" stroke="#4A342E" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Can lid -->
+  <ellipse cx="32" cy="20" rx="19" ry="6" fill="#E6EEF2" stroke="#4A342E" stroke-width="3"/>
+  <!-- Pull tab -->
+  <ellipse cx="35" cy="19.5" rx="5" ry="2.3" fill="none" stroke="#4A342E" stroke-width="2.2"/>
+</svg>

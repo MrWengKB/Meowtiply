@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Round cat bed">
+  <!-- Outer plush rim -->
+  <ellipse cx="32" cy="35" rx="25" ry="17" fill="#8EE0BE" stroke="#4A342E" stroke-width="3.2"/>
+  <!-- Cute cat ears on back rim -->
+  <path d="M16 23 L14 14 L23 19 Z" fill="#8EE0BE" stroke="#4A342E" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M48 23 L50 14 L41 19 Z" fill="#8EE0BE" stroke="#4A342E" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Inner cozy cushion -->
+  <ellipse cx="32" cy="35" rx="17" ry="10.5" fill="#FFF7EB" stroke="#4A342E" stroke-width="2.8"/>
+  <!-- Soft cushion dimple -->
+  <path d="M25 36 Q32 40 39 36" fill="none" stroke="#E6D2BC" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

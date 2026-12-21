@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Meowtiply cat mascot celebrating">
+  <!-- Sparkles & stars -->
+  <path d="M32 46 L36 36 L40 46 L50 50 L40 54 L36 64 L32 54 L22 50 Z" fill="#FFE07D" stroke="#4A342E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M164 36 L167 28 L170 36 L178 39 L170 42 L167 50 L164 42 L156 39 Z" fill="#FF847C" stroke="#4A342E" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="170" cy="86" r="5" fill="#8FD3F4"/>
+  <circle cx="28" cy="96" r="4.5" fill="#8EE0BE"/>
+  <circle cx="158" cy="144" r="4" fill="#FFE07D"/>
+
+  <!-- Ground shadow (smaller since jumping) -->
+  <ellipse cx="100" cy="184" rx="34" ry="7" fill="#F2E2D2"/>
+
+  <!-- Happy tail -->
+  <path d="M134 136 C158 134, 170 112, 160 98 C154 90, 144 96, 147 104 C150 112, 145 122, 132 124"
+        fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Raised left paw -->
+  <path d="M64 118 C46 108, 36 90, 44 78 C50 70, 62 76, 64 86 C66 94, 70 102, 74 108"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="52" cy="84" rx="4.5" ry="3.8" transform="rotate(20 52 84)" fill="#FF9E96"/>
+
+  <!-- Raised right paw -->
+  <path d="M136 118 C154 108, 164 90, 156 78 C150 70, 138 76, 136 86 C134 94, 130 102, 126 108"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="148" cy="84" rx="4.5" ry="3.8" transform="rotate(-20 148 84)" fill="#FF9E96"/>
+
+  <!-- Jumping body -->
+  <ellipse cx="100" cy="130" rx="40" ry="32" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+  <ellipse cx="100" cy="136" rx="24" ry="18" fill="#FFEBD6"/>
+
+  <!-- Jumping back legs -->
+  <ellipse cx="76" cy="158" rx="13" ry="9" transform="rotate(-22 76 158)" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+  <ellipse cx="124" cy="158" rx="13" ry="9" transform="rotate(22 124 158)" fill="#FFF7EB" stroke="#4A342E" stroke-width="4.5"/>
+
+  <!-- Mint collar & bell -->
+  <path d="M72 104 Q100 116 128 104" fill="none" stroke="#8EE0BE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M72 104 Q100 116 128 104" fill="none" stroke="#4A342E" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="114" r="8" fill="#FFE07D" stroke="#4A342E" stroke-width="3.5"/>
+  <circle cx="100" cy="116" r="1.8" fill="#4A342E"/>
+
+  <!-- Ears -->
+  <path d="M58 58 L50 22 C49 16, 56 12, 62 16 L88 34 Z"
+        fill="#FFB997" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M61 48 L56 26 L76 38 Z" fill="#FFD1C7"/>
+
+  <path d="M142 58 L150 22 C151 16, 144 12, 138 16 L112 34 Z"
+        fill="#FFF7EB" stroke="#4A342E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M139 48 L144 26 L124 38 Z" fill="#FFD1C7"/>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="68" rx="46" ry="38" fill="#FFF7EB" stroke="#4A342E" stroke-width="5"/>
+
+  <!-- Peach tabby patch & stripes -->
+  <path d="M57 54 C62 37, 79 30, 94 31 C86 43, 76 52, 57 54 Z" fill="#FFB997"/>
+  <line x1="100" y1="32" x2="100" y2="42" stroke="#F29B74" stroke-width="4" stroke-linecap="round"/>
+  <line x1="90" y1="34" x2="92" y2="42" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="110" y1="34" x2="108" y2="42" stroke="#F29B74" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Joyful closed arc eyes -->
+  <path d="M72 68 Q81 58 90 68" fill="none" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M110 68 Q119 58 128 68" fill="none" stroke="#4A342E" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="68" cy="77" rx="8.5" ry="5" fill="#FF9E96" opacity="0.85"/>
+  <ellipse cx="132" cy="77" rx="8.5" ry="5" fill="#FF9E96" opacity="0.85"/>
+
+  <!-- Nose & big open happy smile -->
+  <polygon points="96,73 104,73 100,78" fill="#FF847C"/>
+  <path d="M90 81 Q100 94 110 81 Z" fill="#FF847C" stroke="#4A342E" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Whiskers -->
+  <line x1="46" y1="68" x2="60" y2="71" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="45" y1="78" x2="60" y2="78" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="71" x2="154" y2="68" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="78" x2="155" y2="78" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
+</svg>

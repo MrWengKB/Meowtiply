@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Yarn ball">
+  <!-- Trailing yarn string -->
+  <path d="M46 44 C54 46, 58 53, 52 56 C47 58, 44 53, 39 54" fill="none" stroke="#FF847C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M46 44 C54 46, 58 53, 52 56 C47 58, 44 53, 39 54" fill="none" stroke="#4A342E" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <!-- Yarn sphere -->
+  <circle cx="30" cy="30" r="20" fill="#FF9E96" stroke="#4A342E" stroke-width="3.2"/>
+  <!-- Yarn wrap lines -->
+  <path d="M13 24 C22 18, 38 18, 47 26" fill="none" stroke="#4A342E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M11 33 C22 27, 37 28, 49 35" fill="none" stroke="#4A342E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M18 14 C25 24, 24 38, 17 45" fill="none" stroke="#4A342E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M34 11 C38 22, 36 37, 29 49" fill="none" stroke="#4A342E" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

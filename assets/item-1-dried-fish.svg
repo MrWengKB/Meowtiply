@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dried fish">
+  <!-- Tail fin -->
+  <path d="M46 32 L58 21 C59 27, 59 37, 58 43 Z" fill="#F2B880" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Slender dried fish body -->
+  <path d="M8 32 C14 21, 34 20, 48 32 C34 44, 14 43, 8 32 Z" fill="#FFD19C" stroke="#4A342E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crisp stripe -->
+  <path d="M22 25 C28 24, 35 26, 40 30" fill="none" stroke="#E89D63" stroke-width="3" stroke-linecap="round"/>
+  <!-- Gill & eye -->
+  <path d="M22 26 C24 30, 24 34, 22 38" fill="none" stroke="#4A342E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="16" cy="30" r="2.5" fill="#4A342E"/>
+  <circle cx="15.3" cy="29.3" r="0.8" fill="#FFFFFF"/>
+</svg>
