@@ -63,6 +63,6 @@ Live at **https://meowtiply.mrwengkb.com** — a vanilla HTML/CSS/JS single-page
 | `js/learn.js` | Learn mode: lesson deck, Flip It!, Cat's Secret Tips, 9× digit checker |
 | `js/quiz.js` | Practice (forgiving, retry with arrays) and Test Myself (results & review) |
 | `js/app.js` | Routing, settings, keyboard, PWA install & service worker registration |
-| `sw.js` / `manifest.webmanifest` / `icons/` | Installable PWA that works offline |
+| `sw.js` / `manifest.json` / `icons/` | Installable PWA that works offline |
 
 When you change any cached file, bump `VERSION` in `sw.js` so installed copies pick up the update.

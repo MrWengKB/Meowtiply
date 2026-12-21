@@ -1,11 +1,11 @@
 /* Meowtiply service worker — offline-first app shell */
-const VERSION = 'meowtiply-v1.0.0';
+const VERSION = 'meowtiply-v1.0.1';
 const CORE = [
     './',
     'index.html',
     'style.css',
     'favicon.svg',
-    'manifest.webmanifest',
+    'manifest.json',
     'js/data.js',
     'js/audio.js',
     'js/ui.js',
