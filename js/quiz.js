@@ -380,8 +380,8 @@
           } }, '🔁 Retry Mistakes') : null,
           h('button', { class: 'btn mint', onclick: () => setup() }, 'Try Another Test'),
           h('button', { class: 'btn ghost', onclick: () => { location.hash = '#learn'; } }, 'Back to Learn'))),
-        mistakes.length ? h('section', { class: 'card review' },
-          h('h2', { text: 'Let\'s learn from these' }), list) : null);
+        ...(mistakes.length ? [h('section', { class: 'card review' },
+          h('h2', { text: 'Let\'s learn from these' }), list)] : []));
       if (starsEarned) toast(`+${starsEarned} ⭐`);
     }
 
