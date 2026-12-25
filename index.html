@@ -139,6 +139,16 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="burst-layer" id="burst" aria-hidden="true"></div>
 
+  <script>
+    /* The page itself always comes fresh, so this must stay inline: when a new version takes over,
+       reload once so old cached scripts never run with the new page. Waits if a question is on screen. */
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!document.querySelector('.play-card')) location.reload();
+        else window.addEventListener('hashchange', function () { location.reload(); }, { once: true });
+      }, { once: true });
+    }
+  </script>
   <script src="js/data.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/ui.js" defer></script>

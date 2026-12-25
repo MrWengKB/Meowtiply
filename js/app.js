@@ -165,7 +165,7 @@
           const sw = reg.installing;
           sw && sw.addEventListener('statechange', () => {
             if (sw.state === 'installed' && navigator.serviceWorker.controller) {
-              toast('A new version of Meowtiply is ready. Reopen the app to update!');
+              toast('Updating Meowtiply… 🐾');
             }
           });
         });

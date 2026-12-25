@@ -24,7 +24,7 @@ Live at **https://meowtiply.mrwengkb.com**, a vanilla HTML/CSS/JS single-page ap
 | `sw.js` / `manifest.json` / `icons/` | Installable PWA that works offline |
 | `GDD.md` | Game design document |
 
-When you change any cached file, bump `VERSION` in `sw.js` so installed copies pick up the update.
+When you change any cached file, bump `VERSION` in `sw.js` so installed copies pick up the update. An inline script in `index.html` then reloads the page once, so old cached scripts never run with the new page (it waits if a question is on screen).
 
 ## My Kitten rules
 

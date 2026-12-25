@@ -1,5 +1,5 @@
 /* Meowtiply service worker — offline-first app shell */
-const VERSION = 'meowtiply-v1.1.2';
+const VERSION = 'meowtiply-v1.1.3';
 const CORE = [
     './',
     'index.html',
@@ -53,7 +53,7 @@ const CORE = [
 const FONT_CACHE = 'meowtiply-fonts';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
