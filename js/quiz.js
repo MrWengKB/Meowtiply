@@ -108,6 +108,7 @@
     let tries = 0, firstTry = 0, answered = 0;
     let answers = [];  // test: { q, given }
     let endless = false;
+    let retry = false;   // a Retry Mistakes round: its own star rule, and never a personal best
 
     /* ---- setup ---- */
     function setup(preset) {
@@ -182,7 +183,8 @@
     }
 
     /* ---- play ---- */
-    function start(questions, isEndless) {
+    function start(questions, isEndless, isRetry) {
+      retry = !!isRetry;
       qs = questions; i = 0; firstTry = 0; answered = 0; answers = []; endless = !!isEndless;
       active = true;
       track(isTest ? 'test_start' : 'practice_start', { tables: [...cfg.tables].join(','), type: cfg.type, count: cfg.count });
@@ -314,14 +316,18 @@
       const total = answers.length;
       const correct = answers.filter((x) => x.given === x.q.answer).length;
       const pct = correct / total;
-      const starsEarned = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
+      let starsEarned = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
+      if (retry) {   // every 3 mistakes put right earn 1 star; the count carries over between rounds
+        const before = Store.state.retryCorrect;
+        Store.state.retryCorrect += correct;
+        starsEarned = Math.floor(Store.state.retryCorrect / 3) - Math.floor(before / 3);
+      } else Store.state.tests++;
       Store.state.stars += starsEarned;
-      Store.state.tests++;
       const best = Store.state.bestTest;
-      const newBest = !best || pct > best.score / best.total;
+      const newBest = !retry && (!best || pct > best.score / best.total);
       if (newBest) Store.state.bestTest = { score: correct, total, date: new Date().toISOString().slice(0, 10) };
       Store.save();
-      track('test_complete', { score: correct, total });
+      track(retry ? 'retry_complete' : 'test_complete', { score: correct, total });
 
       A.play(pct >= 0.7 ? 'fanfare' : 'meow');
       if (pct >= 0.7) setTimeout(() => burst(null, null, 30), 200);
@@ -332,7 +338,8 @@
           class: s < starsEarned ? 'star on' : 'star off', style: { animationDelay: s * 180 + 'ms' } }));
       }
 
-      const message = pct === 1 ? 'A perfect score! You\'re the top cat!'
+      const message = retry && pct === 1 ? 'You fixed them all!'
+        : pct === 1 ? 'A perfect score! You\'re the top cat!'
         : pct >= 0.9 ? 'Amazing! Nearly perfect!'
         : pct >= 0.7 ? 'Great work! Keep it up!'
         : pct >= 0.4 ? 'Good effort! Let\'s review the tricky ones.'
@@ -362,13 +369,14 @@
       root.replaceChildren(h('div', { class: 'card results-card' },
         mascot(pct >= 0.7 ? 'celebrate' : 'encourage', 150, pct >= 0.7 ? 'jump' : 'wobble'),
         h('p', { class: 'big-score' }, String(correct), h('small', { text: ` / ${total}` })),
-        starsRow,
+        retry ? null : starsRow,
         h('p', { class: 'result-msg', text: message }),
         newBest && Store.state.tests > 1 ? h('p', { class: 'badge best', text: '🏅 New personal best!' }) : null,
         starsEarned ? h('p', { class: 'star-earned', text: `+${starsEarned} star${starsEarned > 1 ? 's' : ''}` }) : null,
+        retry ? h('p', { class: 'hint', text: `Every 3 mistakes you fix earn 1 ⭐. ${3 - Store.state.retryCorrect % 3} more to go for the next one!` }) : null,
         h('div', { class: 'btn-row' },
           mistakes.length ? h('button', { class: 'btn coral', onclick: () => {
-            start(shuffle(mistakes.map((m) => Object.assign({}, m.q))), false);
+            start(shuffle(mistakes.map((m) => Object.assign({}, m.q))), false, true);
           } }, '🔁 Retry Mistakes') : null,
           h('button', { class: 'btn mint', onclick: () => setup() }, 'Try Another Test'),
           h('button', { class: 'btn ghost', onclick: () => { location.hash = '#learn'; } }, 'Back to Learn'))),

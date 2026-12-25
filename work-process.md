@@ -30,7 +30,7 @@ When you change any cached file, bump `VERSION` in `sw.js` so installed copies p
 
 Saved in `localStorage` under `meowtiply:v1` as `pet` (null until a kitten is adopted). `stars` is the spendable balance.
 
-- **Earning stars:** first completion of a lesson 1, a test 0 to 3, and every 5 practice answers right first time 1.
+- **Earning stars:** first completion of a lesson 1, a test 0 to 3, every 3 mistakes fixed in Retry Mistakes 1 (the count carries over, and a retry round is never a personal best), and every 5 practice answers right first time 1.
 - **Affection** only goes up. **Health** and **happiness** run from 0 to 100 and drift down 8 and 12 a day, stopping at 25. Furniture slows the drift.
 - **Level up** when affection reaches the next threshold and health and happiness are both 60 or more. Levels never drop.
 - **Daily limits:** 5 treats, 8 cuddles that count, 3 plays per toy that count, vitamins once. They reset at local midnight.

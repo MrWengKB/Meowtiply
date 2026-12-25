@@ -12,6 +12,7 @@
     bestTest: null,     // { score, total, date }
     tests: 0,
     practiceCorrect: 0,
+    retryCorrect: 0,    // mistakes put right in Retry Mistakes rounds
     pet: null           // the kitten, once adopted (see pet.js)
   };
 

@@ -316,7 +316,7 @@
         h('button', { class: key === shopTab ? 'on' : '', 'aria-pressed': key === shopTab ? 'true' : 'false',
           onclick: () => { shopTab = key; A.play('tap'); render(); } }, label))),
       grid,
-      h('p', { class: 'hint', text: 'Earn ⭐: finish a lesson, take a test, or get 5 practice answers right first time.' }));
+      h('p', { class: 'hint', text: 'Earn ⭐: finish a lesson, take a test, fix 3 mistakes, or get 5 practice answers right first time.' }));
   }
 
   function render() {
