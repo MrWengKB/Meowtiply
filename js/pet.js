@@ -201,7 +201,7 @@
   }
 
   function adoptScreen() {
-    let coat = 'peach';
+    let coat = 'ginger';
     const preview = h('div', { class: 'adopt-preview' });
     const draw = () => preview.replaceChildren(art({ coat, mood: 'happy' }));
     const coats = h('div', { class: 'coat-row', role: 'group', 'aria-label': 'Kitten colour' });

@@ -1,5 +1,5 @@
 /* Meowtiply service worker — offline-first app shell */
-const VERSION = 'meowtiply-v1.1.0';
+const VERSION = 'meowtiply-v1.1.1';
 const CORE = [
     './',
     'index.html',
