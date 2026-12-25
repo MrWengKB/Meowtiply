@@ -14,6 +14,10 @@ Meowtiply is made for primary school children (about ages 7–9). It pairs Engli
 - **Practice:** Gentle, forgiving questions. If an answer is wrong, the cat helps you count it out with an array and you try again.
 - **Test Myself:** A full quiz with a score at the end and a review of anything you missed.
 
+## My Kitten
+
+Adopt a kitten, pick its colour and give it a name. Stars earned from lessons, practice and tests buy treats, toys, furniture and medicine in the Cat Shop. Cuddles, meals and playtime raise the kitten's affection, health and happiness, and a well-loved kitten levels up from Tiny Kitten to Royal Kitten, collecting a bell, a bow, a flower and a crown on the way. If you are away for a while the kitten may get the sniffles, but it never leaves.
+
 ## Friendly touches
 
 - A cat mascot that waves, purrs, celebrates, and encourages.

@@ -11,15 +11,18 @@
     stars: 0,
     bestTest: null,     // { score, total, date }
     tests: 0,
-    practiceCorrect: 0
+    practiceCorrect: 0,
+    pet: null           // the kitten, once adopted (see pet.js)
   };
+
+  const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));   // never share the nested objects
 
   function load() {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-      return Object.assign({}, DEFAULTS, raw, { settings: Object.assign({}, DEFAULTS.settings, raw.settings || {}) });
+      return Object.assign(fresh(), raw, { settings: Object.assign({}, DEFAULTS.settings, raw.settings || {}) });
     } catch (e) {
-      return JSON.parse(JSON.stringify(DEFAULTS));
+      return fresh();
     }
   }
 
@@ -34,7 +37,7 @@
     addStars(n) { this.state.stars += n; this.save(); },
     reset() {
       const settings = this.state.settings;
-      this.state = JSON.parse(JSON.stringify(DEFAULTS));
+      this.state = fresh();
       this.state.settings = settings;
       this.save();
     }

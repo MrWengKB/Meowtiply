@@ -60,7 +60,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .brand span { letter-spacing: 0.5px; }
 .topbar-right { display: flex; align-items: center; gap: 10px; }
 .star-count {
-  display: flex; align-items: center; gap: 4px;
+  display: flex; align-items: center; gap: 4px; text-decoration: none; color: var(--brown);
   background: var(--white); border: 3px solid var(--brown); border-radius: 999px;
   padding: 2px 12px 2px 6px; font-weight: 700; font-size: 1.15rem;
 }
@@ -416,6 +416,75 @@ main {
   to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.6); opacity: 0; }
 }
 
+/* ---------- My Kitten ---------- */
+.adopt { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.adopt p { margin: 0; }
+.adopt-preview .kitten-art { width: 200px; height: 200px; }
+.kitten-art svg { display: block; width: 100%; height: 100%; }
+.coat-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.coat { display: flex; align-items: center; gap: 6px; border: 3px solid var(--brown); border-radius: 999px; background: var(--white); padding: 6px 12px; font-weight: 600; font-size: 1rem; cursor: pointer; }
+.coat i { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--brown); }
+.coat.on { background: var(--mint); }
+.adopt label { font-weight: 600; }
+.name-input { font: 600 1.3rem var(--font); color: var(--brown); text-align: center; width: min(260px, 100%); padding: 10px; border: 3px solid var(--brown); border-radius: 18px; background: var(--cream); }
+
+.pet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.pet-head h1 { font-size: 1.8rem; overflow-wrap: anywhere; }
+.room {
+  position: relative; height: 360px; overflow: hidden; border: 3px solid var(--brown); border-radius: var(--radius);
+  background: linear-gradient(#FFF1DF 0 68%, #E9B98A 68% 69%, #F5D3AC 69%);
+}
+.speech {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3; width: max-content; max-width: calc(100% - 24px);
+  margin: 0; background: var(--white); border: 3px solid var(--brown); border-radius: 18px; padding: 6px 14px; font-weight: 600; text-align: center;
+}
+.kitten-btn { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; background: none; border: 0; padding: 0; cursor: pointer; }
+.kitten-btn.size-1 { width: 170px; height: 170px; }
+.kitten-btn.size-2 { width: 190px; height: 190px; }
+.kitten-btn.size-3 { width: 205px; height: 205px; }
+.kitten-btn.size-4 { width: 220px; height: 220px; }
+.kitten-btn .kitten-art { width: 100%; height: 100%; animation: breathe 3s ease-in-out infinite; transform-origin: 50% 100%; }
+.kitten-btn.mood-eat .kitten-art { animation: munch 0.35s ease-in-out 6; }
+.kitten-btn.mood-play .kitten-art { animation: hop 0.6s ease-in-out 4; }
+.kitten-btn.mood-love .kitten-art { animation: wobble 0.8s ease 2; }
+.k-tail { transform-origin: 136px 164px; animation: tail 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.025, 0.975); } }
+@keyframes munch { 50% { transform: scale(1.04, 0.93); } }
+@keyframes hop { 50% { transform: translateY(-34px) rotate(5deg); } }
+@keyframes tail { 50% { transform: rotate(-9deg); } }
+.furn { position: absolute; pointer-events: none; }
+.furn-window { width: 108px; left: 14px; top: 66px; }
+.furn-tree { width: 140px; right: 0; bottom: 70px; }
+.furn-post { width: 90px; left: 2px; bottom: 74px; }
+.furn-rug { width: 300px; left: calc(50% - 150px); bottom: -108px; transform: scaleY(0.42); }
+.furn-bed { width: 116px; right: 4px; bottom: -8px; z-index: 1; }
+
+.pet-stats, .basket, .shop { margin-top: 16px; }
+.meter { display: grid; grid-template-columns: 118px 1fr 56px; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 600; }
+.meter-bar { position: relative; height: 18px; border: 3px solid var(--brown); border-radius: 999px; background: var(--cream); overflow: hidden; }
+.meter-fill { height: 100%; background: var(--coral); transition: width 0.5s; }
+.meter.health .meter-fill { background: var(--mint); }
+.meter.happy .meter-fill { background: var(--butter); }
+.meter-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--brown); opacity: 0.45; }
+.meter-num { text-align: right; font-size: 0.95rem; }
+.basket h2, .shop h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.basket-row, .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.shop-grid { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.basket-item, .shop-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; border: 3px solid var(--brown); border-radius: 18px;
+  background: var(--white); padding: 10px 6px; font-weight: 600; font-size: 0.95rem; text-align: center; cursor: pointer; box-shadow: var(--shadow);
+}
+.basket-item:active, .shop-item:not(:disabled):active { transform: translateY(3px); box-shadow: none; }
+.count, .price { background: var(--butter); border: 2.5px solid var(--brown); border-radius: 999px; padding: 0 10px; }
+.count.play { background: var(--sky); }
+.price { margin-top: auto; }
+.shop-item.short .price { background: var(--cream-2); color: var(--brown-soft); }
+.shop-item.have { background: #E6F8F0; cursor: default; }
+.shop-item.have .price { background: var(--mint); }
+.shop-effect { font-size: 0.85rem; }
+.shop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.buy-box img { display: block; margin: 0 auto; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 560px) {
   :root { --nav-h: 70px; --top-h: 58px; }
@@ -434,6 +503,9 @@ main {
   .tip-head .mascot { width: 80px; height: 80px; }
   .nav-item { font-size: 0.9rem; }
   .nav-item img { width: 32px; height: 32px; }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .meter { grid-template-columns: 108px 1fr 52px; font-size: 0.95rem; }
+  .shop .seg button { padding: 6px 9px; font-size: 0.95rem; }
 }
 @media (max-width: 380px) {
   .deck-nav { flex-wrap: wrap; }

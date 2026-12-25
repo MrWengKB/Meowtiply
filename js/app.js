@@ -9,14 +9,16 @@
   const views = {
     learn: document.getElementById('view-learn'),
     practice: document.getElementById('view-practice'),
-    test: document.getElementById('view-test')
+    test: document.getElementById('view-test'),
+    kitten: document.getElementById('view-kitten')
   };
   window.MLearn.mount(views.learn);
+  window.MPet.mount(views.kitten);
   const practice = window.MQuiz.createQuiz(views.practice, 'practice');
   const test = window.MQuiz.createQuiz(views.test, 'test');
   let current = null;
 
-  /* ---------- Routing (#learn, #learn/3, #practice, #practice/3, #test) ---------- */
+  /* ---------- Routing (#learn, #learn/3, #practice, #practice/3, #test, #kitten) ---------- */
   function route() {
     const [name, arg] = (location.hash.replace('#', '') || 'learn').split('/');
     const view = views[name] ? name : 'learn';
@@ -37,7 +39,8 @@
 
     if (view === 'learn') window.MLearn.show(table);
     else if (view === 'practice') practice.setup(table);
-    else test.setup(table);
+    else if (view === 'test') test.setup(table);
+    else window.MPet.show();
 
     if (current !== view) window.scrollTo({ top: 0 });
     current = view;

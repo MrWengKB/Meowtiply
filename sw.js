@@ -1,5 +1,5 @@
 /* Meowtiply service worker — offline-first app shell */
-const VERSION = 'meowtiply-v1.0.4';
+const VERSION = 'meowtiply-v1.1.0';
 const CORE = [
     './',
     'index.html',
@@ -12,6 +12,17 @@ const CORE = [
     'js/learn.js',
     'js/quiz.js',
     'js/app.js',
+    'js/pet-data.js',
+    'js/pet-art.js',
+    'js/pet.js',
+    'assets/icon-kitten.svg',
+    'assets/pet-brush.svg',
+    'assets/pet-cat-tree.svg',
+    'assets/pet-medicine.svg',
+    'assets/pet-rug.svg',
+    'assets/pet-scratch-post.svg',
+    'assets/pet-vitamins.svg',
+    'assets/pet-window.svg',
     'assets/icon-learn.svg',
     'assets/icon-practice.svg',
     'assets/icon-settings.svg',

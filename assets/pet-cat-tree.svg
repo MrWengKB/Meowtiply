@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cat tree">
+  <g stroke="#4A342E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="8" y="53" width="48" height="7" rx="3" fill="#8FD3F4"/>
+    <rect x="17" y="18" width="7" height="35" fill="#F2D3A7"/>
+    <rect x="42" y="34" width="7" height="19" fill="#F2D3A7"/>
+    <rect x="6" y="11" width="30" height="8" rx="4" fill="#8EE0BE"/>
+    <rect x="32" y="28" width="27" height="8" rx="4" fill="#FFB997"/>
+    <path d="M31 19 L31 27" fill="none" stroke-width="2"/><circle cx="31" cy="30" r="3.5" fill="#FF847C"/>
+  </g>
+</svg>

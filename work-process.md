@@ -17,11 +17,25 @@ Live at **https://meowtiply.mrwengkb.com**, a vanilla HTML/CSS/JS single-page ap
 | `js/ui.js` | localStorage store, DOM helpers, cat-item array renderer, chant cards |
 | `js/learn.js` | Learn mode: lesson deck, Flip It!, Cat's Secret Tips, 9× digit checker |
 | `js/quiz.js` | Practice (forgiving, retry with arrays) and Test Myself (results & review) |
+| `js/pet-data.js` | Shop catalogue, prices, level thresholds and all care rules (tune the balance here) |
+| `js/pet-art.js` | The kitten as inline SVG: coats, moods, level accessories |
+| `js/pet.js` | My Kitten view: adoption, care actions, meters, levels, basket and shop |
 | `js/app.js` | Routing, settings, keyboard, PWA install & service worker registration |
 | `sw.js` / `manifest.json` / `icons/` | Installable PWA that works offline |
 | `GDD.md` | Game design document |
 
 When you change any cached file, bump `VERSION` in `sw.js` so installed copies pick up the update.
+
+## My Kitten rules
+
+Saved in `localStorage` under `meowtiply:v1` as `pet` (null until a kitten is adopted). `stars` is the spendable balance.
+
+- **Earning stars:** first completion of a lesson 1, a test 0 to 3, and every 5 practice answers right first time 1.
+- **Affection** only goes up. **Health** and **happiness** run from 0 to 100 and drift down 8 and 12 a day, stopping at 25. Furniture slows the drift.
+- **Level up** when affection reaches the next threshold and health and happiness are both 60 or more. Levels never drop.
+- **Daily limits:** 5 treats, 8 cuddles that count, 3 plays per toy that count, vitamins once. They reset at local midnight.
+- Health below 40 gives the kitten the sniffles, cured by medicine. It never dies or leaves.
+- The kitten's name stays on the device and is never sent to analytics.
 
 ## Visual Assets
 
@@ -57,6 +71,9 @@ All assets are lightweight, flat-vector SVGs (plus a pre-rendered PNG Open Graph
 | `icon-test.svg` | Test Myself mode nav tab (trophy + star) |
 | `icon-settings.svg` | Settings drawer toggle |
 | `icon-star.svg` | Score rating / completed lesson star badge |
+
+### Kitten Shop Items
+`pet-*.svg` (`64×64`) are the shop-only items: brush, scratching post, cat tree, rug, window, vitamins and medicine. The other shop items reuse the array sprites below. `icon-kitten.svg` is the nav tab.
 
 ### Cat-Themed Array Items (`viewBox="0 0 64 64"`)
 One distinct item per multiplication table (`1×` to `10×`):

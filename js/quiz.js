@@ -255,7 +255,11 @@
       if (given === q.answer) {
         locked = true;
         answered++;
-        if (tries === 1) { firstTry++; Store.state.practiceCorrect++; Store.save(); }
+        if (tries === 1) {
+          firstTry++; Store.state.practiceCorrect++;
+          if (Store.state.practiceCorrect % 5 === 0) { Store.state.stars += 1; toast('5 right first time! +1 ⭐'); }
+          Store.save();
+        }
         redrawQuestion('right');
         A.play('chime');
         const rect = qHolder.getBoundingClientRect();

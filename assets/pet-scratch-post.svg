@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Scratching post">
+  <g stroke="#4A342E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="12" y="50" width="40" height="9" rx="4" fill="#8EE0BE"/>
+    <rect x="24" y="14" width="16" height="36" fill="#F2D3A7"/>
+    <path d="M24 22 L40 26 M24 30 L40 34 M24 38 L40 42" fill="none" stroke="#C99A63"/>
+    <rect x="17" y="6" width="30" height="9" rx="4" fill="#FFB997"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Fish rug">
+  <g stroke="#4A342E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 34 C14 16 38 16 48 32 L60 22 L58 46 L48 36 C38 52 14 52 6 34 Z" fill="#8FD3F4"/>
+    <path d="M22 24 Q28 34 22 44 M32 23 Q38 34 32 45" fill="none" stroke="#FFF7EB"/>
+    <circle cx="14" cy="31" r="2" fill="#4A342E"/>
+  </g>
+</svg>

@@ -102,6 +102,13 @@ A clean, persistent top or bottom navigation bar with three main modes and large
     * A preview button to open the visual array so the student can learn from the mistake
   * **Actions:** *"Retry Mistakes"*, *"Try Another Test"*, or *"Back to Learn"*.
 
+### 4.4 My Kitten (Pet System)
+* **Adopt:** Choose a coat and a name. One kitten per device.
+* **Care:** Cuddles, treats, toys, furniture and medicine raise **affection**, **health** and **happiness**.
+* **Shop:** Everything is bought with stars earned in Learn, Practice and Test Myself.
+* **Levels 1 to 10:** Need enough affection, plus health and happiness of 60 or more. Accessories unlock at levels 3, 5, 7 and 10.
+* **Gentle by design:** Meters drift down slowly with a safe floor. The kitten can get the sniffles, but never dies, leaves or loses levels.
+
 ---
 
 ## 5. Project Structure

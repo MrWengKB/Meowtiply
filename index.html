@@ -31,13 +31,19 @@
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <!-- Google Analytics: one tag per page, chosen by host -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    window['ga-disable-' + (location.hostname.endsWith('mrwengkb.com') ? 'G-LVJJ4GY9FC' : 'G-LTPG53P95H')] = true;gtag('config', 'G-LVJJ4GY9FC');
+    (function () {
+      var id = location.hostname.endsWith('mrwengkb.com') ? 'G-LTPG53P95H' : 'G-LVJJ4GY9FC';
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', id);
+    })();
   </script>
 </head>
 <body>
@@ -47,10 +53,10 @@
       <span>Meowtiply</span>
     </a>
     <div class="topbar-right">
-      <div class="star-count" title="Stars earned">
+      <a class="star-count" href="#kitten" title="Your stars: spend them on your kitten">
         <img src="assets/icon-star.svg" alt="" width="28" height="28">
         <span id="starTotal">0</span>
-      </div>
+      </a>
       <button class="icon-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false" aria-controls="settings">
         <img src="assets/icon-settings.svg" alt="" width="32" height="32">
       </button>
@@ -61,6 +67,7 @@
     <section class="view" id="view-learn" data-view="learn" aria-label="Learn"></section>
     <section class="view" id="view-practice" data-view="practice" aria-label="Practice" hidden></section>
     <section class="view" id="view-test" data-view="test" aria-label="Test Myself" hidden></section>
+    <section class="view" id="view-kitten" data-view="kitten" aria-label="My Kitten" hidden></section>
   </main>
 
   <nav class="bottomnav" aria-label="Modes">
@@ -72,6 +79,9 @@
     </a>
     <a href="#test" class="nav-item" data-nav="test">
       <img src="assets/icon-test.svg" alt="" width="36" height="36"><span>Test Myself</span>
+    </a>
+    <a href="#kitten" class="nav-item" data-nav="kitten">
+      <img src="assets/icon-kitten.svg" alt="" width="36" height="36"><span>My Kitten</span>
     </a>
   </nav>
 
@@ -139,6 +149,9 @@
   <script src="js/ui.js" defer></script>
   <script src="js/learn.js" defer></script>
   <script src="js/quiz.js" defer></script>
+  <script src="js/pet-data.js" defer></script>
+  <script src="js/pet-art.js" defer></script>
+  <script src="js/pet.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

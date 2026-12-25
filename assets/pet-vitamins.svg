@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Vitamin drops">
+  <g stroke="#4A342E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="24" y="8" width="16" height="10" rx="3" fill="#8EE0BE"/>
+    <rect x="26" y="17" width="12" height="8" fill="#FFF7EB"/>
+    <rect x="16" y="24" width="32" height="34" rx="10" fill="#FFE07D"/>
+    <path transform="translate(32 41) scale(1)" d="M0 9 C-14 0 -9 -10 0 -4 C9 -10 14 0 0 9 Z" fill="#FF847C"/>
+  </g>
+</svg>
