@@ -16,7 +16,7 @@ Meowtiply is made for primary school children (about ages 7–9). It pairs Engli
 
 ## My Kitten
 
-Adopt a kitten, pick its colour and give it a name. Stars earned from lessons, practice and tests buy treats, toys, furniture and medicine in the Cat Shop. Cuddles, meals and playtime raise the kitten's affection, health and happiness, and a well-loved kitten levels up from Tiny Kitten to Royal Kitten, collecting a bell, a bow, a flower and a crown on the way. If you are away for a while the kitten may get the sniffles, but it never leaves.
+Adopt a kitten, pick its colour and give it a name. Stars earned from lessons, practice and tests buy treats, toys, outfits, furniture and medicine in the Cat Shop. Dress the kitten up in hats, scarves, glasses, a sweater or a hero cape, and swap them any time in the Wardrobe. Cuddles, meals and playtime raise the kitten's affection, health and happiness, and a well-loved kitten levels up from Tiny Kitten to Royal Kitten, collecting a bell, a bow, a flower and a crown on the way. If you are away for a while the kitten may get the sniffles, but it never leaves.
 
 ## Friendly touches
 

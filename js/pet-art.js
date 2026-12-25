@@ -1,4 +1,4 @@
-/* Meowtiply — the pet kitten, drawn as inline SVG so it can change colour, mood, size and accessories */
+/* Meowtiply — the pet kitten, drawn as inline SVG so it can change colour, mood, size and outfits */
 (function () {
   'use strict';
   const S = '#4A342E';
@@ -49,34 +49,51 @@
     return '';
   }
 
-  /* accessories unlocked by level */
-  function accessories(level) {
-    let out = '';
-    if (level >= 3) out += `<path d="M62 122 Q100 138 138 122" fill="none" stroke="${S}" stroke-width="12" stroke-linecap="round"/>
+  /* Outfits, drawn on the kitten's own 200×200 canvas. `layer` is where it sits:
+     back (behind the kitten), body (under the head and paws) or front. `box` is the crop for its shop icon. */
+  const g = (body, w) => `<g stroke="${S}" stroke-width="${w || 4}" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
+  const star = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -8 L2.4 -2.6 8 -2 3.8 2 5 8 0 5 -5 8 -3.8 2 -8 -2 -2.4 -2.6 Z" fill="#FFE07D" stroke="none"/>`;
+  const OUTFITS = {
+    cape: { layer: 'back', box: '24 108 152 92', svg: g(`<path d="M70 118 Q40 146 32 184 Q66 194 100 188 Q134 194 168 184 Q160 146 130 118 Z" fill="#FF847C"/><path d="M58 146 Q50 164 47 184 M142 146 Q150 164 153 184" fill="none" stroke="#D95F58"/>`, 5) },
+    sweater: { layer: 'body', box: '54 114 92 66', svg: g(`<path d="M64 166 A40 31 0 1 1 136 166 Q100 178 64 166 Z" fill="#8FD3F4"/><path d="M63 143 Q100 153 137 143 M62 157 Q100 167 138 157" fill="none" stroke="#FFF7EB" stroke-width="6"/><path d="M64 166 A40 31 0 1 1 136 166 Q100 178 64 166 Z" fill="none"/>`, 5) },
+    collar: { layer: 'front', box: '54 104 92 50', svg: `<path d="M62 122 Q100 138 138 122" fill="none" stroke="${S}" stroke-width="12" stroke-linecap="round"/>
       <path d="M62 122 Q100 138 138 122" fill="none" stroke="#8EE0BE" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="100" cy="135" r="9" fill="#FFE07D" stroke="${S}" stroke-width="3.5"/><circle cx="100" cy="137" r="2" fill="${S}"/>`;
-    if (level >= 5) out += `<g transform="translate(142 46) rotate(22)" stroke="${S}" stroke-width="3.5" stroke-linejoin="round" fill="#FF847C">
-      <path d="M0 0 L-19 -11 Q-23 0 -19 11 Z"/><path d="M0 0 L19 -11 Q23 0 19 11 Z"/><circle r="6"/></g>`;
-    if (level >= 10) out += `<path d="M78 46 L74 16 L89 30 L100 9 L111 30 L126 16 L122 46 Q100 38 78 46 Z" fill="#FFE07D" stroke="${S}" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="100" cy="30" r="4" fill="#8FD3F4" stroke="${S}" stroke-width="2"/>`;
-    else if (level >= 7) out += `<g transform="translate(60 48)" stroke="${S}" stroke-width="2.5">
-      <g fill="#FF9E96"><circle cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="5" cy="8" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="-9" cy="-2" r="7"/></g><circle r="5.5" fill="#FFE07D"/></g>`;
-    return out;
-  }
+      <circle cx="100" cy="135" r="9" fill="#FFE07D" stroke="${S}" stroke-width="3.5"/><circle cx="100" cy="137" r="2" fill="${S}"/>` },
+    bowtie: { layer: 'front', box: '66 104 68 60', svg: g(`<path d="M100 134 L76 121 Q71 134 76 148 Z" fill="#8EE0BE"/><path d="M100 134 L124 121 Q129 134 124 148 Z" fill="#8EE0BE"/><circle cx="100" cy="134" r="7" fill="#FFE07D"/>`) },
+    scarf: { layer: 'front', box: '50 104 100 70', svg: g(`<path d="M114 128 L132 126 L136 164 L118 166 Z" fill="#FFE07D"/><path d="M118 154 L135 152" fill="none" stroke="#FF847C" stroke-width="5"/>`)
+      + `<path d="M62 121 Q100 141 138 121" fill="none" stroke="${S}" stroke-width="20" stroke-linecap="round"/><path d="M62 121 Q100 141 138 121" fill="none" stroke="#FFE07D" stroke-width="13" stroke-linecap="round"/>
+      <path d="M78 122 L75 133 M100 125 L100 137 M122 122 L125 133" stroke="#FF847C" stroke-width="5" stroke-linecap="round"/>` },
+    glasses: { layer: 'front', box: '46 58 108 64', svg: g(`<circle cx="76" cy="90" r="17" fill="#8FD3F4" fill-opacity="0.25"/><circle cx="124" cy="90" r="17" fill="#8FD3F4" fill-opacity="0.25"/><path d="M93 88 Q100 82 107 88 M59 87 L45 82 M141 87 L155 82" fill="none"/>`) },
+    partyhat: { layer: 'front', box: '66 -4 68 60', svg: g(`<path d="M100 8 L76 46 Q100 54 124 46 Z" fill="#8FD3F4"/><path d="M91 23 L110 25 M84 35 L117 37" fill="none" stroke="#FFE07D" stroke-width="5"/><path d="M100 8 L76 46 Q100 54 124 46 Z" fill="none"/><circle cx="100" cy="9" r="7" fill="#FF847C"/>`) },
+    santahat: { layer: 'front', box: '58 -2 96 68', svg: g(`<path d="M70 46 Q76 8 108 8 Q138 10 144 44 Q130 30 124 48 Z" fill="#FF6F66"/><rect x="64" y="38" width="68" height="15" rx="7.5" fill="#fff"/><circle cx="144" cy="47" r="8" fill="#fff"/>`) },
+    strawhat: { layer: 'front', box: '44 0 112 64', svg: g(`<ellipse cx="100" cy="44" rx="50" ry="11" fill="#FFE07D"/><path d="M73 41 Q74 9 100 9 Q126 9 127 41 Q100 50 73 41 Z" fill="#FFE07D"/><path d="M73 36 Q100 45 127 36" fill="none" stroke="#FF847C" stroke-width="8"/>`) },
+    wizardhat: { layer: 'front', box: '50 -4 100 62', svg: g(`<ellipse cx="100" cy="45" rx="43" ry="9" fill="#A99AE0"/><path d="M73 43 Q88 20 112 3 Q114 24 127 43 Q100 51 73 43 Z" fill="#A99AE0"/>`) + star(100, 32, 0.9) + star(107, 16, 0.5) + star(87, 38, 0.45) },
+    crown: { layer: 'front', box: '64 0 72 56', svg: g(`<path d="M78 46 L74 16 L89 30 L100 9 L111 30 L126 16 L122 46 Q100 38 78 46 Z" fill="#FFE07D"/><circle cx="100" cy="30" r="4" fill="#8FD3F4" stroke-width="2"/>`) },
+    bow: { layer: 'front', box: '112 18 60 56', svg: `<g transform="translate(142 46) rotate(22)" stroke="${S}" stroke-width="3.5" stroke-linejoin="round" fill="#FF847C">
+      <path d="M0 0 L-19 -11 Q-23 0 -19 11 Z"/><path d="M0 0 L19 -11 Q23 0 19 11 Z"/><circle r="6"/></g>` },
+    flower: { layer: 'front', box: '34 22 52 52', svg: `<g transform="translate(60 48)" stroke="${S}" stroke-width="2.5">
+      <g fill="#FF9E96"><circle cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="5" cy="8" r="7"/><circle cx="-5" cy="8" r="7"/><circle cx="-9" cy="-2" r="7"/></g><circle r="5.5" fill="#FFE07D"/></g>` }
+  };
+  const ORDER = Object.keys(OUTFITS);
+  const layer = (worn, name) => ORDER.filter((id) => worn.includes(id) && OUTFITS[id].layer === name).map((id) => OUTFITS[id].svg).join('');
+  const outfitIcon = (id) => 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${OUTFITS[id].box}" width="64" height="64">${OUTFITS[id].svg}</svg>`);
 
   /* moods: happy | love | eat | play | sleepy | sad | sick */
   function kitten(opts) {
-    const o = Object.assign({ coat: 'ginger', mood: 'happy', level: 1 }, opts || {});
+    const o = Object.assign({ coat: 'ginger', mood: 'happy', worn: [] }, opts || {});
     const c = COATS[o.coat] || COATS.peach;
     const line = `stroke="${S}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
     const thin = `stroke="${S}" stroke-width="4.5"`;
     const whisker = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${S}" stroke-width="3" stroke-linecap="round"/>`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true">
       <ellipse cx="100" cy="184" rx="56" ry="10" fill="#4A342E" opacity="0.1"/>
+      ${layer(o.worn, 'back')}
       <g class="k-tail"><path d="M136 172 C172 176 184 146 170 130 C162 122 150 128 155 138 C160 150 152 160 134 156" fill="${c.patch}" ${line}/>${c.tabby ? tabbyTail(c) : ''}</g>
       <ellipse cx="100" cy="152" rx="40" ry="31" fill="${c.base}" ${line}/>
       <ellipse cx="100" cy="158" rx="23" ry="20" fill="${c.belly}"/>
       ${c.tabby ? tabbyBody(c) : ''}
+      ${layer(o.worn, 'body')}
       <ellipse cx="80" cy="178" rx="15" ry="10" fill="${c.base}" ${thin}/>
       <ellipse cx="120" cy="178" rx="15" ry="10" fill="${c.base}" ${thin}/>
       <g class="k-head">
@@ -94,10 +111,10 @@
         ${mouth(o.mood)}
         ${whisker(24, 92, 48, 96)}${whisker(24, 108, 48, 105)}${whisker(176, 92, 152, 96)}${whisker(176, 108, 152, 105)}
       </g>
-      ${accessories(o.level)}
+      ${layer(o.worn, 'front')}
       ${extras(o.mood)}
     </svg>`;
   }
 
-  window.MPetArt = { kitten, COATS };
+  window.MPetArt = { kitten, outfitIcon, COATS };
 })();

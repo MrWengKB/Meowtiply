@@ -33,6 +33,7 @@ Saved in `localStorage` under `meowtiply:v1` as `pet` (null until a kitten is ad
 - **Earning stars:** first completion of a lesson 1, a test 0 to 3, every 3 mistakes fixed in Retry Mistakes 1 (the count carries over, and a retry round is never a personal best), and every 5 practice answers right first time 1.
 - **Affection** only goes up. **Health** and **happiness** run from 0 to 100 and drift down 8 and 12 a day, stopping at 25. Furniture slows the drift.
 - **Level up** when affection reaches the next threshold and health and happiness are both 60 or more. Levels never drop.
+- **Outfits** have a slot (head, face, neck, body, back, left ear, right ear) and one can be worn in each. `pet.worn` maps slot to outfit id. The level rewards are outfits too, put on automatically when earned. The drawings live in `OUTFITS` in `js/pet-art.js`, which also makes the shop icons.
 - **Daily limits:** 5 treats, 8 cuddles that count, 3 plays per toy that count, vitamins once. They reset at local midnight.
 - Health below 40 gives the kitten the sniffles, cured by medicine. It never dies or leaves.
 - The kitten's name stays on the device and is never sent to analytics.

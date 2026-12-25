@@ -106,6 +106,7 @@ A clean, persistent top or bottom navigation bar with three main modes and large
 * **Adopt:** Choose a coat and a name. One kitten per device.
 * **Care:** Cuddles, treats, toys, furniture and medicine raise **affection**, **health** and **happiness**.
 * **Shop:** Everything is bought with stars earned in Learn, Practice and Test Myself.
+* **Outfits:** Hats, neckwear, glasses, a sweater and a cape, tried on before buying and changed in the Wardrobe.
 * **Levels 1 to 10:** Need enough affection, plus health and happiness of 60 or more. Accessories unlock at levels 3, 5, 7 and 10.
 * **Gentle by design:** Meters drift down slowly with a safe floor. The kitten can get the sniffles, but never dies, leaves or loses levels.
 

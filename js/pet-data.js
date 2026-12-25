@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  /* kind: food (used up) | medicine (used up) | toy (kept) | furniture (kept, shown in the room)
+  /* kind: food (used up) | medicine (used up) | toy (kept) | furniture (kept, shown in the room) | outfit (kept, worn in its slot)
      health / happy: how much the meter rises · love: affection gained */
   const ITEMS = [
     { id: 'fish', cat: 'food', name: 'Dried fish', price: 1, icon: 'item-1-dried-fish', health: 3, happy: 8, love: 2 },
@@ -23,11 +23,29 @@
     { id: 'bed', cat: 'furniture', name: 'Cosy bed', price: 8, icon: 'item-6-cat-bed', love: 10 },
     { id: 'post', cat: 'furniture', name: 'Scratching post', price: 10, icon: 'pet-scratch-post', love: 12 },
     { id: 'window', cat: 'furniture', name: 'Sunny window', price: 12, icon: 'pet-window', love: 15 },
-    { id: 'tree', cat: 'furniture', name: 'Cat tree', price: 18, icon: 'pet-cat-tree', love: 20 }
+    { id: 'tree', cat: 'furniture', name: 'Cat tree', price: 18, icon: 'pet-cat-tree', love: 20 },
+
+    { id: 'bowtie', cat: 'outfit', name: 'Bow tie', price: 4, slot: 'neck', love: 5 },
+    { id: 'partyhat', cat: 'outfit', name: 'Party hat', price: 5, slot: 'head', love: 5 },
+    { id: 'santahat', cat: 'outfit', name: 'Santa hat', price: 5, slot: 'head', love: 5 },
+    { id: 'scarf', cat: 'outfit', name: 'Warm scarf', price: 6, slot: 'neck', love: 6 },
+    { id: 'glasses', cat: 'outfit', name: 'Round glasses', price: 6, slot: 'face', love: 6 },
+    { id: 'strawhat', cat: 'outfit', name: 'Straw hat', price: 7, slot: 'head', love: 6 },
+    { id: 'wizardhat', cat: 'outfit', name: 'Wizard hat', price: 9, slot: 'head', love: 8 },
+    { id: 'sweater', cat: 'outfit', name: 'Stripy sweater', price: 10, slot: 'body', love: 10 },
+    { id: 'cape', cat: 'outfit', name: 'Hero cape', price: 12, slot: 'back', love: 12 }
+  ];
+
+  /* Free outfits that come with a level. One thing can be worn in each slot. */
+  const LEVEL_OUTFITS = [
+    { id: 'collar', name: 'Bell collar', level: 3, slot: 'neck' },
+    { id: 'bow', name: 'Red bow', level: 5, slot: 'rightEar' },
+    { id: 'flower', name: 'Flower', level: 7, slot: 'leftEar' },
+    { id: 'crown', name: 'Golden crown', level: 10, slot: 'head' }
   ];
 
   const CATEGORIES = [
-    ['food', 'Treats'], ['toy', 'Toys'], ['furniture', 'Furniture'], ['medicine', 'Medicine']
+    ['food', 'Treats'], ['toy', 'Toys'], ['outfit', 'Outfits'], ['furniture', 'Furniture'], ['medicine', 'Medicine']
   ];
 
   /* Total affection needed to reach each level (index 0 = level 1) */
@@ -50,5 +68,5 @@
     welcome: { fish: 3 }
   };
 
-  window.MPetData = { ITEMS, CATEGORIES, LEVELS, TITLES, REWARDS, RULES };
+  window.MPetData = { ITEMS, LEVEL_OUTFITS, CATEGORIES, LEVELS, TITLES, REWARDS, RULES };
 })();

@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   const { Store, h, burst, toast, openModal, closeModal, track, pick } = window.MUI;
-  const { ITEMS, CATEGORIES, LEVELS, TITLES, REWARDS, RULES } = window.MPetData;
-  const { kitten, COATS } = window.MPetArt;
+  const { ITEMS, LEVEL_OUTFITS, CATEGORIES, LEVELS, TITLES, REWARDS, RULES } = window.MPetData;
+  const { kitten, outfitIcon, COATS } = window.MPetArt;
   const A = window.MAudio;
   const DAY = 86400000;
   const byId = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
-  const icon = (item) => `assets/${item.icon}.svg`;
+  const icon = (item) => (item.slot ? outfitIcon(item.id) : `assets/${item.icon}.svg`);
 
   let root = null;
   let shopTab = 'food';
@@ -23,7 +23,8 @@
     return {
       name, coat, affection: 0, health: 70, happy: 70, level: 1, updated: Date.now(),
       bag: Object.assign({}, RULES.welcome),   // food & medicine counts
-      owned: {},                                // toys & furniture
+      owned: {},                                // toys, furniture & outfits
+      worn: {},                                 // slot -> outfit id
       day: { date: '', treats: 0, cuddles: 0, plays: {}, vitamins: false }
     };
   }
@@ -32,6 +33,10 @@
   function refresh() {
     const p = Store.state.pet;
     if (!p) return null;
+    if (!p.worn) {                              // kittens adopted before outfits existed keep what they wore
+      p.worn = {};
+      LEVEL_OUTFITS.forEach((o) => { if (p.level >= o.level) p.worn[o.slot] = o.id; });
+    }
     const now = Date.now();
     const days = Math.max(0, now - p.updated) / DAY;
     const furniture = ITEMS.filter((i) => i.cat === 'furniture' && p.owned[i.id]).length;
@@ -57,6 +62,8 @@
     while (p.level < LEVELS.length && p.affection >= LEVELS[p.level] &&
       p.health >= RULES.levelNeeds && p.happy >= RULES.levelNeeds) {
       p.level++; gained++;
+      const prize = LEVEL_OUTFITS.find((o) => o.level === p.level);
+      if (prize) p.worn[prize.slot] = prize.id;
     }
     if (gained) {
       const reward = REWARDS[p.level];
@@ -166,6 +173,11 @@
         p.affection += item.love;
         p.happy = clamp(p.happy + 8);
         react('love', `A ${item.name.toLowerCase()} for me? +${item.love} 💗`);
+      } else if (item.cat === 'outfit') {
+        p.worn[item.slot] = item.id;
+        p.affection += item.love;
+        p.happy = clamp(p.happy + 5);
+        react('love', `How do I look? +${item.love} 💗`);
       } else react('play', 'A new toy! Tap it to play.');
       toast(`You got the ${item.name.toLowerCase()}! 🎉`);
     }
@@ -175,17 +187,32 @@
     commit(p);
   }
 
+  /* Put an outfit on, or take it off if it is already worn */
+  function toggleWear(o) {
+    const p = refresh();
+    const on = p.worn[o.slot] === o.id;
+    if (on) delete p.worn[o.slot]; else p.worn[o.slot] = o.id;
+    setTimeout(lookAtKitten, 0);
+    react(on ? 'happy' : 'love', on ? 'All comfy again!' : 'How do I look?');
+    A.play('pop');
+    commit(p);
+  }
+
   function confirmBuy(item) {
+    const p = Store.state.pet;
+    const picture = item.cat === 'outfit'       // try it on before buying
+      ? art({ coat: p.coat, mood: 'happy', worn: Object.values(Object.assign({}, p.worn, { [item.slot]: item.id })) })
+      : h('img', { src: icon(item), alt: '', width: 96, height: 96 });
     const short = item.price - Store.state.stars;
     const body = short > 0
       ? h('div', { class: 'buy-box' },
-        h('img', { src: icon(item), alt: '', width: 96, height: 96 }),
+        picture,
         h('p', { text: `You need ${short} more ⭐. Do a test or some practice to earn stars!` }),
         h('div', { class: 'btn-row' },
           h('button', { class: 'btn mint', onclick: () => { closeModal(); location.hash = '#practice'; } }, '✏️ Practice'),
           h('button', { class: 'btn', onclick: () => { closeModal(); location.hash = '#test'; } }, '🏆 Test')))
       : h('div', { class: 'buy-box' },
-        h('img', { src: icon(item), alt: '', width: 96, height: 96 }),
+        picture,
         h('p', { text: `Spend ${item.price} of your ${Store.state.stars} ⭐?` }),
         h('div', { class: 'btn-row' },
           h('button', { class: 'btn mint', onclick: () => { closeModal(); buy(item); } }, `Buy for ${item.price} ⭐`),
@@ -277,7 +304,7 @@
       h('p', { class: 'speech', 'aria-live': 'polite', text: say || chatter(p) }),
       furniture.map((i) => h('img', { class: 'furn furn-' + i.id, src: icon(i), alt: i.name })),
       h('button', { class: 'kitten-btn mood-' + face + ' size-' + Math.min(4, Math.ceil(p.level / 2)), 'aria-label': `Cuddle ${p.name}`, onclick: cuddle },
-        art({ coat: p.coat, mood: face, level: p.level })));
+        art({ coat: p.coat, mood: face, worn: Object.values(p.worn) })));
   }
 
   function basket(p) {
@@ -293,14 +320,28 @@
       items.length ? h('p', { class: 'hint', text: `Tap to use. Treats today: ${p.day.treats} of ${RULES.treatsPerDay}.` }) : null);
   }
 
+  function wardrobe(p) {
+    const items = LEVEL_OUTFITS.filter((o) => p.level >= o.level).concat(ITEMS.filter((i) => i.cat === 'outfit' && p.owned[i.id]));
+    if (!items.length) return null;
+    return h('div', { class: 'card basket wardrobe' },
+      h('h2', { text: '👒 Wardrobe' }),
+      h('div', { class: 'basket-row' }, items.map((o) => {
+        const on = p.worn[o.slot] === o.id;
+        return h('button', { class: 'basket-item' + (on ? ' on' : ''), dataset: { id: o.id }, 'aria-pressed': on ? 'true' : 'false', onclick: () => toggleWear(o) },
+          h('img', { src: icon(o), alt: '', width: 48, height: 48 }),
+          h('span', { text: o.name }),
+          h('b', { class: 'count' + (on ? ' play' : ''), text: on ? '✓ On' : 'Wear' }));
+      })));
+  }
+
   function effects(i) {
-    if (i.cat === 'furniture') return `+${i.love} 💗`;
+    if (i.cat === 'furniture' || i.cat === 'outfit') return `+${i.love} 💗`;
     return [i.health ? '🍎' : '', i.happy ? '😊' : '', '💗'].join('');
   }
 
   function shop(p) {
     const grid = h('div', { class: 'shop-grid' }, ITEMS.filter((i) => i.cat === shopTab).map((i) => {
-      const have = (i.cat === 'toy' || i.cat === 'furniture') && p.owned[i.id];
+      const have = !!p.owned[i.id];
       return h('button', {
         class: 'shop-item' + (have ? ' have' : '') + (!have && Store.state.stars < i.price ? ' short' : ''),
         dataset: { id: i.id }, disabled: !!have, onclick: () => confirmBuy(i)
@@ -327,7 +368,7 @@
       h('div', { class: 'pet-head' },
         h('h1', { text: p.name }),
         h('span', { class: 'badge', text: `Level ${p.level} · ${TITLES[p.level - 1]}` })),
-      room(p), basket(p), levelCard(p), shop(p));
+      ...[room(p), basket(p), wardrobe(p), levelCard(p), shop(p)].filter(Boolean));
     window.scrollTo({ top: y });
   }
 
